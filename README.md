@@ -12,7 +12,8 @@ The first build is **AES-512** and **AES-1024**: AES with 512-bit and 1024-bit k
 |---|---|
 | [PREMISE.md](PREMISE.md) | The premise of the project and its prerequisites |
 | [specs/aes-512-1024.md](specs/aes-512-1024.md) | The specification, written as changes to FIPS 197 |
-| [crates/scaled-aes](crates/scaled-aes) | Rust implementation: constant-time by construction, `no_std`, no `unsafe` |
+| [specs/aes-512-1024-hardware.md](specs/aes-512-1024-hardware.md) | How to implement the ciphers with AES round instructions, on other word sizes and in very little memory |
+| [crates/scaled-aes](crates/scaled-aes) | Portable Rust implementation: constant-time by construction, `no_std`, no `unsafe` |
 | [reference/](reference) | Independent Python reference implementation and the vector generator |
 | [vectors/](vectors) | Test vectors: known answers, Monte Carlo and fully worked examples |
 
@@ -62,7 +63,9 @@ Features:
 - `zeroize` (on by default) erases round keys when a cipher is dropped.
 - `cipher` implements the RustCrypto `cipher` 0.5 traits, so mode crates built on them, such as `ctr`, accept `Aes512` and `Aes1024`.
 
-The portable core evaluates the S-box as a Boolean circuit instead of looking it up in a table, so that nothing depends on secret data in a way that timing can reveal. On one core of an Apple Silicon laptop it encrypts roughly 40 MB/s with AES-512 and 24 MB/s with AES-1024, and decrypts 20 to 25 percent slower (`cargo run --release --example throughput`). A cipher is its round keys and nothing more: 368 bytes for AES-512 and 624 for AES-1024, with no heap use. Hardware backends are left for a later build.
+The crate is portable: it contains no processor-specific code. It evaluates the S-box as a Boolean circuit instead of looking it up in a table, so that nothing depends on secret data in a way that timing can reveal. A cipher is its round keys and nothing more, 368 bytes for AES-512 and 624 for AES-1024, with no heap use. It runs at tens of megabytes per second on a current processor core (`cargo run --release --example throughput`).
+
+Processors with AES round instructions can run these ciphers tens of times faster, because the block and the round function are those of AES. That code is specified here, not shipped: [specs/aes-512-1024-hardware.md](specs/aes-512-1024-hardware.md) gives the procedures for x86, Arm and RISC-V, the adjustments for other word sizes and for devices with very little memory, the way to verify an implementation, and measurements.
 
 ## Checking it yourself
 
@@ -76,7 +79,7 @@ No official vectors exist for these key lengths, so the vectors are trusted on t
 
 ## Not in this build
 
-Hardware-accelerated backends, modes of operation and AEAD wrappers, key derivation and ratcheting, tools for generating and provisioning root keys, and other ciphers.
+Processor-specific code, which is [specified](specs/aes-512-1024-hardware.md) instead; modes of operation and AEAD wrappers; key derivation and ratcheting; tools for generating and provisioning root keys; and other ciphers.
 
 ## License
 

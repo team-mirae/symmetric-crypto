@@ -41,6 +41,10 @@
 //! sizes. They exist so that the shared code can be checked against the
 //! official AES vectors, and are not meant to replace an optimized AES.
 //!
+//! The crate contains no processor-specific code. The repository's
+//! `specs/aes-512-1024-hardware.md` specifies how to run the ciphers on AES
+//! round instructions, on other word sizes and in very little memory.
+//!
 //! # Features
 //!
 //! - `zeroize` (default): round keys are erased when a cipher is dropped, and so

@@ -270,6 +270,16 @@ class ScaledTest(unittest.TestCase):
         for word in ("26b377e8", "22b671ef", "e7268ffa", "48bb7c3d"):
             self.assertIn(word, text)
 
+    def test_hardware_specification_quotes_check_values(self):
+        text = (REPOSITORY / "specs" / "aes-512-1024-hardware.md").read_text(
+            encoding="utf-8"
+        )
+        small, large = AES(bytes(range(64))), AES(bytes(range(128)))
+        self.assertIn(small.round_keys[4].hex(), text)
+        self.assertIn(small.round_keys[5].hex(), text)
+        self.assertIn(small.equivalent_inverse_round_keys()[1].hex(), text)
+        self.assertIn(large.equivalent_inverse_round_keys()[1].hex(), text)
+
 
 class LeadingOnesTest(unittest.TestCase):
     def test_patterns(self):

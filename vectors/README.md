@@ -43,6 +43,8 @@ Each entry gives the key and input of one checkpoint and the output after 1000 c
 
 `ExampleN.txt` encrypts and decrypts the plaintext of FIPS 197 Appendix C under the key `00 01 02 ...`. It lists every word `w[i]` of the key schedule and then every intermediate state, with the labels of FIPS 197 Appendix C: `start`, `s_box`, `s_row`, `m_col` and `k_sch` for the cipher, and `istart`, `is_row`, `is_box`, `ik_sch` and `ik_add` for the inverse cipher. Use it to find the step where a new implementation goes wrong.
 
+The inverse cipher is traced twice, as in FIPS 197. `[INVERSE CIPHER]` is the inverse cipher of section 5.3. `[EQUIVALENT INVERSE CIPHER]` is that of section 5.3.5, with the labels `is_box`, `is_row`, `im_col` and `ik_sch`; its round keys and round values are the ones that hardware decryption rounds work with, as [the hardware specification](../specs/aes-512-1024-hardware.md) explains.
+
 ## Seeded inputs
 
 Inputs that look random are the output of SHAKE256 over a public label:
