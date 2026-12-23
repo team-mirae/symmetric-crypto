@@ -5,7 +5,7 @@ extern crate std;
 
 use std::{format, string::String, vec, vec::Vec};
 
-use crate::{Aes512, gf, rounds, schedule};
+use crate::{Aes512, gf, rounds, sbox, schedule};
 
 /// The S-box of FIPS 197, Figure 7.
 const SBOX: &str = "\
@@ -122,7 +122,7 @@ fn mix_columns(state: [u8; 16], matrix_row: [u8; 4]) -> [u8; 16] {
     })
 }
 
-// --- Field arithmetic ---------------------------------------------------------
+// --- Lane helpers -------------------------------------------------------------
 
 #[test]
 fn xtime_matches_definition() {
@@ -133,50 +133,38 @@ fn xtime_matches_definition() {
     }
 }
 
-#[test]
-fn mul_matches_definition_for_every_pair() {
-    for a in 0..=255u8 {
-        for first in (0..=255).step_by(16) {
-            let b = run(first);
-            let expected = b.map(|b| mul(a, b));
-            let varying = u128::from_le_bytes(b);
-            assert_eq!(gf::mul(gf::lanes(a), varying).to_le_bytes(), expected);
-            assert_eq!(gf::mul(varying, gf::lanes(a)).to_le_bytes(), expected);
-        }
-    }
-}
-
-#[test]
-fn square_matches_mul() {
-    for first in (0..=255).step_by(16) {
-        let input = run(first);
-        let output = gf::square(u128::from_le_bytes(input)).to_le_bytes();
-        assert_eq!(output, input.map(|a| mul(a, a)));
-    }
-}
-
-#[test]
-fn invert_gives_inverses_and_fixes_zero() {
-    for first in (0..=255).step_by(16) {
-        let input = run(first);
-        let output = gf::invert(u128::from_le_bytes(input)).to_le_bytes();
-        for (a, inverse) in input.into_iter().zip(output) {
-            assert_eq!(mul(a, inverse), u8::from(a != 0), "a = {a:#04x}");
-            assert_eq!(inverse == 0, a == 0);
-        }
-    }
-}
-
 // --- Round transformations ----------------------------------------------------
 
+/// The S-box from its definition in FIPS 197, section 5.1.1: the field
+/// inverse, which is x^254 and maps 0 to 0, then the affine map.
+fn sbox_definition(x: u8) -> u8 {
+    let inverse = (0..254).fold(1, |power, _| mul(power, x));
+    inverse
+        ^ inverse.rotate_left(1)
+        ^ inverse.rotate_left(2)
+        ^ inverse.rotate_left(3)
+        ^ inverse.rotate_left(4)
+        ^ 0x63
+}
+
 #[test]
-fn sub_bytes_matches_the_fips_197_table() {
+fn sbox_table_matches_the_definition() {
     let table = unhex(SBOX);
-    for first in (0..=255).step_by(16) {
-        let input = run(first);
-        let output = rounds::sub_bytes(u128::from_le_bytes(input));
-        assert_eq!(output.to_le_bytes(), input.map(|x| table[usize::from(x)]));
-        assert_eq!(rounds::inv_sub_bytes(output).to_le_bytes(), input);
+    for x in 0..=255u8 {
+        assert_eq!(table[usize::from(x)], sbox_definition(x), "x = {x:#04x}");
+    }
+}
+
+#[test]
+fn sub_bytes_matches_the_table_for_every_byte_in_every_lane() {
+    let table = unhex(SBOX);
+    for first in (0..=255u8).step_by(16) {
+        for shift in 0..16 {
+            let input: [u8; 16] = core::array::from_fn(|lane| first + ((lane + shift) % 16) as u8);
+            let output = sbox::sub_bytes(u128::from_le_bytes(input));
+            assert_eq!(output.to_le_bytes(), input.map(|x| table[usize::from(x)]));
+            assert_eq!(sbox::inv_sub_bytes(output).to_le_bytes(), input);
+        }
     }
 }
 
@@ -215,7 +203,7 @@ fn mix_columns_matches_definition() {
 #[test]
 fn fips_197_appendix_c1_first_round() {
     let start = state("00102030405060708090a0b0c0d0e0f0");
-    let s_box = rounds::sub_bytes(start);
+    let s_box = sbox::sub_bytes(start);
     let s_row = rounds::shift_rows(s_box);
     let m_col = rounds::mix_columns(s_row);
     assert_eq!(state_hex(s_box), "63cab7040953d051cd60e0e7ba70e18c");
@@ -340,7 +328,7 @@ fn check_example(text: &str) {
     s ^= round_keys[0];
     for (round, &round_key) in round_keys.iter().enumerate().skip(1) {
         emit(round, "start", s);
-        s = rounds::sub_bytes(s);
+        s = sbox::sub_bytes(s);
         emit(round, "s_box", s);
         s = rounds::shift_rows(s);
         emit(round, "s_row", s);
@@ -361,7 +349,7 @@ fn check_example(text: &str) {
         emit(round, "istart", s);
         s = rounds::inv_shift_rows(s);
         emit(round, "is_row", s);
-        s = rounds::inv_sub_bytes(s);
+        s = sbox::inv_sub_bytes(s);
         emit(round, "is_box", s);
         emit(round, "ik_sch", round_keys[nr - round]);
         s ^= round_keys[nr - round];

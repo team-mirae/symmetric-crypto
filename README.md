@@ -55,12 +55,14 @@ cipher.decrypt_block(&mut block);
 assert_eq!(&block, b"sixteen byte msg");
 ```
 
+`rekey` replaces the key of an existing cipher in place, which takes less stack than building a new one and leaves no copy of the round keys anywhere else.
+
 Features:
 
 - `zeroize` (on by default) erases round keys when a cipher is dropped.
 - `cipher` implements the RustCrypto `cipher` 0.5 traits, so mode crates built on them, such as `ctr`, accept `Aes512` and `Aes1024`.
 
-The portable core computes the S-box with field arithmetic instead of table lookups, so that nothing depends on secret data in a way that timing can reveal. That costs speed: roughly 8 MB/s for AES-512 and 5 MB/s for AES-1024 on one core of an Apple Silicon laptop (`cargo run --release --example throughput`). Hardware backends are left for a later build.
+The portable core evaluates the S-box as a Boolean circuit instead of looking it up in a table, so that nothing depends on secret data in a way that timing can reveal. On one core of an Apple Silicon laptop it encrypts roughly 40 MB/s with AES-512 and 24 MB/s with AES-1024, and decrypts 20 to 25 percent slower (`cargo run --release --example throughput`). A cipher is its round keys and nothing more: 368 bytes for AES-512 and 624 for AES-1024, with no heap use. Hardware backends are left for a later build.
 
 ## Checking it yourself
 

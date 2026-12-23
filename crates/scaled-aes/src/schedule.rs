@@ -5,7 +5,7 @@
 //! word in the middle of each run of Nk words. For Nk = 8 the two rules select
 //! the same words, so AES-256 is unchanged.
 
-use crate::{gf, rounds};
+use crate::{gf, sbox};
 
 /// Word `index` of the key schedule. Byte 0 of the word is its low byte.
 pub(crate) fn word(round_keys: &[u128], index: usize) -> u32 {
@@ -19,7 +19,7 @@ fn set_word(round_keys: &mut [u128], index: usize, value: u32) {
 
 /// SubWord: the S-box applied to each byte of a word.
 fn sub_word(word: u32) -> u32 {
-    rounds::sub_bytes(u128::from(word)) as u32
+    sbox::sub_bytes(u128::from(word)) as u32
 }
 
 /// Expands a key of 4 * Nk bytes into the Nr + 1 = Nk + 7 round keys.

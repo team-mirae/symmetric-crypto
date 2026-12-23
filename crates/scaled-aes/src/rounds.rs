@@ -5,7 +5,8 @@
 //! lane `r + 4c`. A column is then a 32-bit group and a row is every fourth
 //! lane. Round keys use the same layout.
 
-use crate::gf::{self, lanes, rotate_lanes_left};
+use crate::gf;
+use crate::sbox::{inv_sub_bytes, sub_bytes};
 
 /// Row 0 of the state: lanes 0, 4, 8 and 12.
 const ROW0: u128 = 0x0000_00ff_0000_00ff_0000_00ff_0000_00ff;
@@ -13,26 +14,6 @@ const ROW0: u128 = 0x0000_00ff_0000_00ff_0000_00ff_0000_00ff;
 /// The 32-bit pattern `word` in every column.
 const fn columns(word: u32) -> u128 {
     0x0000_0001_0000_0001_0000_0001_0000_0001 * word as u128
-}
-
-/// SubBytes: the field inverse of every byte, then the affine map.
-pub(crate) fn sub_bytes(state: u128) -> u128 {
-    let b = gf::invert(state);
-    b ^ rotate_lanes_left::<1>(b)
-        ^ rotate_lanes_left::<2>(b)
-        ^ rotate_lanes_left::<3>(b)
-        ^ rotate_lanes_left::<4>(b)
-        ^ const { lanes(0x63) }
-}
-
-/// InvSubBytes: the inverse affine map, then the field inverse.
-pub(crate) fn inv_sub_bytes(state: u128) -> u128 {
-    gf::invert(
-        rotate_lanes_left::<1>(state)
-            ^ rotate_lanes_left::<3>(state)
-            ^ rotate_lanes_left::<6>(state)
-            ^ const { lanes(0x05) },
-    )
 }
 
 /// ShiftRows: row r moves left by r columns.
