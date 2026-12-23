@@ -554,3 +554,198 @@ round[38].is_row  63cab7040953d051cd60e0e7ba70e18c
 round[38].is_box  00102030405060708090a0b0c0d0e0f0
 round[38].ik_sch  000102030405060708090a0b0c0d0e0f
 round[38].ioutput 00112233445566778899aabbccddeeff
+
+[EQUIVALENT INVERSE CIPHER]
+
+round[ 0].iinput  5eb130e19747e9853294b91d104a36ae
+round[ 0].ik_sch  6b364ee6c095ce40a38d505284842dab
+round[ 1].istart  35877e0757d227c59119e94f94ce1b05
+round[ 1].is_box  d9ea8a38da7f3d07ac8eeb92e7ec4436
+round[ 1].is_row  d9eceb07daea4492ac7f8a36e78e3d38
+round[ 1].im_col  3028ab6a63c12a6eb38b4b1c513c5352
+round[ 1].ik_sch  856b2ed55f8148fb0dbb2711e594cc72
+round[ 2].istart  b54385bf3c406295be306c0db4a89f20
+round[ 2].is_box  d26467f46d72abad5a08b8f3c66f6e54
+round[ 2].is_row  d26fb8ad6d646ef35a726754c608abf4
+round[ 2].im_col  9f60bee92b421be63d0336139bfdcf38
+round[ 2].ik_sch  1886d24a0fa00fe001928be76dbd4aab
+round[ 3].istart  87e66ca324e214063c91bdf4f6408593
+round[ 3].is_box  eaf5b871a63b9ba56daccdbad6726722
+round[ 3].is_row  ea72cda5a6f567ba6d3bb822d6ac9b71
+round[ 3].im_col  6c57b07bbb7f7d374eb4182e71e70701
+round[ 3].ik_sch  a186112e1c52bc567093ffebbdcd96b5
+round[ 4].istart  cdd1a155a72dc1613e27e7c5cc2a91b4
+round[ 4].is_box  8051f1ed89faddd8d13db0072795acc6
+round[ 4].is_row  8095b0d88951ac07d1faf1c6273ddded
+round[ 4].im_col  d24818ff7035b385fbe0e3e4b7ea196e
+round[ 4].ik_sch  dd383d67ed3d74c7ae97052de2eb2c74
+round[ 5].istart  0f7025989d08c7425577e6c95501351a
+round[ 5].is_box  fbd0c2e275bf31f6ed02f512ed09d943
+round[ 5].is_row  fb09f5f675d0d912edbfc243ed0231e2
+round[ 5].im_col  0403f30591d4e1cae48976c8b20e1696
+round[ 5].ik_sch  bd76bda2aee17bac3e4ea5480255cb84
+round[ 6].istart  b9754ea73f359a66dac7d380b05bdd12
+round[ 6].is_box  db3fb68925d937d37a31a93afc57c939
+round[ 6].is_row  db57a9d3253fc93a7ad9b639fc313789
+round[ 6].im_col  0c9189e26c3c49f06dfdf945ba2d9773
+round[ 6].ik_sch  cab7caf31c3861e5763d3288194f8905
+round[ 7].istart  c6264311700428151bc0cbcda3621e76
+round[ 7].is_box  c72364e3d030ee2f441f598071abe90f
+round[ 7].is_row  c7ab592fd023e9804430640f711feee3
+round[ 7].im_col  9bb83108ef30f9bccb83d582b16de857
+round[ 7].ik_sch  f32ad191d31d3b0d5774e10801307fe5
+round[ 8].istart  6892e0993c2dc2b19cf7348ab05d97b2
+round[ 8].is_box  f774a0f96dfaa8561c2628cffc8d853e
+round[ 8].is_row  f78d28566d7485cf1cfaa03efc26a8f9
+round[ 8].im_col  76b9a16a2faa61b798e6d4d2a7cffe1d
+round[ 8].ik_sch  f37f9b6452b425ed42294ad68581903e
+round[ 9].istart  85c63a0e7d1e445adacf9e04224e6e23
+round[ 9].is_box  67c7a2d713e986467a5fdf3094b64532
+round[ 9].is_row  67b6df4613c745307ae9a232945f86d7
+round[ 9].im_col  36b71ed73df732591125cff877c64a61
+round[ 9].ik_sch  36acb6f6daea662e523a6feae82feb63
+round[10].istart  001ba821e71d5477431fa0129fe9a102
+round[10].is_box  52446f7bb0defd0264cb47396eebf16a
+round[10].is_row  52eb4702b044f13964de6f6a6ecbfd7b
+round[10].im_col  327cc4769b1da218177179a06571b087
+round[10].ik_sch  3378dca01726ddaa0e3284076c2fc14c
+round[11].istart  010418d68c3b7fb21943fda7095e71cb
+round[11].is_box  0930344af0496b3e8e642189409d2c59
+round[11].is_row  099d213ef0302c898e49345940646b4a
+round[11].im_col  25fb005556ba40c9487ebd2189efa8cb
+round[11].ik_sch  2a78b3aabdd4ad786cc143bdcd5e695e
+round[12].istart  0f83b3ffeb6eedb124bffe9c44b1c195
+round[12].is_box  fb414b7d3c455356a6f40c1c8656ddad
+round[12].is_row  fb560c563c41dd1ca6454bad86f4537d
+round[12].im_col  45ec47194426c618cff9281b9139fc08
+round[12].ik_sch  19f03532300549a043aa71ea4c7c2959
+round[13].istart  5c1c722b74238fb88c5359f1dd45d551
+round[13].is_box  a7c41e0bca32739af050152bc968b570
+round[13].is_row  a768159acac4b52bf0321e70c950730b
+round[13].im_col  aa0198734dcb091f41c2ecc396c9f54b
+round[13].ik_sch  a93062371397c60e90afdee43c1b6ecc
+round[14].istart  0331fa445e5ccf11d16d3227aad29b87
+round[14].is_box  d52e14869da75fe351b3a13d627fe8ea
+round[14].is_row  d57fa1e39d2ee83d51a714ea62b35f86
+round[14].im_col  b8770720548eed51e1bdb4e067ec4ac9
+round[14].ik_sch  d5fb47f7d68fab166a05536d6f72bb8d
+round[15].istart  6d8c40d7820146478bb8e78d089ef144
+round[15].is_box  b3f0720d11099816ce9ab0b4bfdf2b86
+round[15].is_row  b3dfb01611f02bb4ce097286bf9a980d
+round[15].im_col  a7c82b8e83f5454d2d45f7ac2eb3725f
+round[15].ik_sch  f61eaa702037ea9c8469da0556449eed
+round[16].istart  51d681fea3c2afd1a92c2da978f7ecb2
+round[16].is_box  704a910c71a81b51b742fab7c126833e
+round[16].is_row  7026fa51714a83b7b7a8913ec1421b0c
+round[16].im_col  9616fd80956d798e56f30b1ec18b28f6
+round[16].ik_sch  72fa0f5ea1cbbe89109d6f3bc7a8dae8
+round[17].istart  e4ecf2de34a6c707466e64250623f21e
+round[17].is_box  ae83049c28c5313898458cc2a53204e9
+round[17].is_row  ae328c38288304c298c504e9a545319c
+round[17].im_col  760e0454fda10b3a23abc4fc0bf705b4
+round[17].ik_sch  da875991ec46d0d888d009c4ba158489
+round[18].istart  ac895dc511e7dbe2ab7bcd38b1e2813d
+round[18].is_box  aaf28d07e3b09f3b0e038076563b918b
+round[18].is_row  aa3b803be3f291760eb08d8b56039f07
+round[18].im_col  5a372463151590665c29b4790acf424a
+round[18].ik_sch  5b5319e8245e010a191459ad621d454b
+round[19].istart  01643d8b314b916c453dedd468d20701
+round[19].is_box  098c8bce2eccacb8688b5319f77f3809
+round[19].is_row  097f53b82e8c381968cc8b09f78bacce
+round[19].im_col  8f0ff4e9de6ad5e2977638ff9624f15d
+round[19].ik_sch  e322def097ac1ed2d115eec5a19f2ae3
+round[20].istart  6c2d2a1949c6cb304663d63a37bbdbbe
+round[20].is_box  b8fa958ea4c7590898004aa2b2fe9f5a
+round[20].is_row  b8fe4a08a4fa9fa298c7955ab200598e
+round[20].im_col  f55c0fa2a21d5f836e5d58fb2cdc0d98
+round[20].ik_sch  5188186f29f57c9273af384a0fd658b3
+round[21].istart  a4d417cd8be823111df260b1230a552b
+round[21].is_box  1d198780cec832e3de04905632a3ed0b
+round[21].is_row  1da390e3ce19ed56dec8870b32043280
+round[21].im_col  87218be0d6ec2d7bab51ddbd96868511
+round[21].ik_sch  912f08ffbaa7a439833818eaacb4b028
+round[22].istart  160e831f6c4b89422869c5573a323539
+round[22].is_box  ffd741cbb8ccf2f6eee407daa2a1d95b
+round[22].is_row  ffa107f6b8d7d9daeecc415ba2e4f2cb
+round[22].im_col  2e119303d8de610bc3441ca3dfde710f
+round[22].ik_sch  be8df87e0374ece1bc8af87b0577e8e0
+round[23].istart  909c6b7ddbaa8dea7fcee4d8daa999ef
+round[23].is_box  961c05139f62b4bb6becae2d7ab7f961
+round[23].is_row  96b7aebb9f1cf92d6b6205617aecb413
+round[23].im_col  bb3aeb5ed8d0104ff2884651fa2f56b2
+round[23].ik_sch  a8523c95d62940eca45e3099d22d44e8
+round[24].istart  1368d7cb0ef950a356d676c82802125a
+round[24].is_box  82f70d59d7696c71b94a0fb1ee6a3946
+round[24].is_row  826a0f71d7f739b1b9690d46ee4a6c59
+round[24].im_col  0186bbaa9dec38e1cb325230f63f4d15
+round[24].ik_sch  bd5addbed331b1d7b156d1b2d735b5d3
+round[25].istart  bcdc66144edd89367a648382210af8c6
+round[25].is_box  7893d39bb6c9f224bd8c41117ba3e1c7
+round[25].is_row  78a34124b693e111bdc9d3c77b8cf29b
+round[25].im_col  086f568f9c6e7a5dbb8815469e2e301e
+round[25].ik_sch  689ad51036c189496496d91c32c58d4d
+round[26].istart  60f5839faaaff314df1ecc5aacebbd53
+round[26].is_box  9077416e621b7e9befe92746aa3ccd50
+round[26].is_row  903c279b6277cd46ef1b4150aae97e6e
+round[26].im_col  a9303eb7c0de48c81e14618eac0bde2a
+round[26].ik_sch  314654ab7f0d18e23d4a58a77b091ce6
+round[27].istart  98766a1cbfd3502a235e3929d702c2cc
+round[27].is_box  e20f58c4f4a96c95329d5b4c0d6aa827
+round[27].is_row  e26a5b95f40fa84c32a958270d9d6cc4
+round[27].im_col  7b994eea95aaf7d729db90864af85bd1
+round[27].ik_sch  4ab5fc1b748ec02246b9f017708ac426
+round[28].istart  312cb2f1e12437f56f6260913a729ff7
+round[28].is_box  2e423e2be0a6b27706ab90aca21e6e26
+round[28].is_row  2e1e9077e0426eac06a63e26a2abb22b
+round[28].im_col  b593be4ffcc2b2ecb2b4e15f8cd3a768
+round[28].ik_sch  565648d4787d64fd5a5a44d87c7960f9
+round[29].istart  e3c5f69b84bfd611e8eea587f0aac791
+round[29].is_box  4d07d6e84ff44ae3c89929ea176231ac
+round[29].is_row  4d6229e34f0731eac8f4d6ac17994ae8
+round[29].im_col  144aa11a5b951845888b1a5f28ac2d85
+round[29].ik_sch  3593b0df2b88acc6399fbcd32f8ca8c2
+round[30].istart  21d911c5701db483b114a68c07208547
+round[30].is_box  7be5e307d0dec641569bc5f038546716
+round[30].is_row  7b54c541d0e567f056dee316389bc607
+round[30].im_col  6fbd9ce5956b7d2107114823ef38d560
+round[30].ik_sch  b3f21896bdf9149fbffe149ab9fd109b
+round[31].istart  dc4f8473289269beb8ef5cb956c5c5fb
+round[31].is_box  93924f8fee74e45a9a61a7dbb9070763
+round[31].is_row  9307a75aee9207db9a744f63b961e48f
+round[31].im_col  7c3f9ab0484bfa59acd6e65e21b9012a
+round[31].ik_sch  7a7f787d7e7b7c797277707576737471
+round[32].istart  0640e2cd36308620dea1962b57ca755b
+round[32].is_box  a5723b802408dc549cf1350bda103f57
+round[32].is_row  a510355424723f0b9c083b57daf1dc80
+round[32].im_col  8c7faf88bb4864f57c7030c476969e09
+round[32].ik_sch  6a6f686d6e6b6c696267606566636461
+round[33].istart  e610c7e5d523089c1e1750a110f5fa68
+round[33].is_box  f57c312ab532bf1ce9876cf17c7714f7
+round[33].is_row  f5776c1cb57c14f1e93231f77c87bf2a
+round[33].im_col  9bd5fd41d9f9202cfcf81e0783469c37
+round[33].ik_sch  5a5f585d5e5b5c595257505556535451
+round[34].istart  c18aa51c87a27c75aeaf4e52d515c866
+round[34].is_box  ddcf29c4ea1a013fbe1bb648b52fb1d3
+round[34].is_row  dd2fb63feacfb148be1a29d3b51b01c4
+round[34].im_col  1bc8862eb17f495b1fed34980a606869
+round[34].ik_sch  4a4f484d4e4b4c494247404546434441
+round[35].istart  5187ce63ff3405125daa74dd4c232c28
+round[35].is_box  70eaec007d2836398d62cac95d3242ee
+round[35].is_row  7032ca397dea42c98d28ecee5d623600
+round[35].im_col  64bba7c948d14fcaab669ff5d518ac68
+round[35].ik_sch  3a3f383d3e3b3c393237303536333431
+round[36].istart  5e849ff476ea73f39951afc0e32b9859
+round[36].is_box  9d4f6eba0fbb8f7ef9701b1f4d0be215
+round[36].is_row  9d0b1b7e0f4fe21ff9bb6e154d708fba
+round[36].im_col  aeced5463477b846fd6e18b25ad88802
+round[36].ik_sch  2a2f282d2e2b2c292227202526232421
+round[37].istart  84e1fd6b1a5c946fdf4938977cfbac23
+round[37].is_box  4fe0210543a7e706efa476850163aa32
+round[37].is_row  4f63760643e0aa85efa7213201a4e705
+round[37].im_col  794cf891177bfd1ddf67a744acd9c4f6
+round[37].ik_sch  1a1f181d1e1b1c191217101516131411
+round[38].istart  6353e08c0960e104cd70b751bacad0e7
+round[38].is_box  0050a0f04090e03080d02070c01060b0
+round[38].is_row  00102030405060708090a0b0c0d0e0f0
+round[38].ik_sch  000102030405060708090a0b0c0d0e0f
+round[38].ioutput 00112233445566778899aabbccddeeff

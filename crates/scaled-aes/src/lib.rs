@@ -31,9 +31,9 @@
 //! # Implementation
 //!
 //! One portable core serves every key size. It is constant-time by
-//! construction: the S-box is computed with field arithmetic instead of being
+//! construction: the S-box is evaluated as a Boolean circuit instead of being
 //! looked up in a table, and nothing branches on secret data or uses it as an
-//! index. That makes it much slower than table-driven or hardware AES. The
+//! index. That makes it slower than table-driven or hardware AES. The
 //! property is argued from the source; the compiled code has not been
 //! verified.
 //!
@@ -41,10 +41,16 @@
 //! sizes. They exist so that the shared code can be checked against the
 //! official AES vectors, and are not meant to replace an optimized AES.
 //!
+//! The crate contains no processor-specific code. The repository's
+//! `specs/aes-512-1024-hardware.md` specifies how to run the ciphers on AES
+//! round instructions, on other word sizes and in very little memory.
+//!
 //! # Features
 //!
-//! - `zeroize` (default): round keys are erased when a cipher is dropped. This
-//!   cannot reach copies the compiler leaves in registers or on the stack.
+//! - `zeroize` (default): round keys are erased when a cipher is dropped, and so
+//!   is the scratch space used to expand a key. This cannot reach values the
+//!   compiler leaves in registers or elsewhere on the stack, or the bytes left
+//!   behind when a cipher is moved.
 //! - `cipher`: implements the RustCrypto [`cipher`](https://docs.rs/cipher)
 //!   traits. The inherent `new`, `encrypt_block` and `decrypt_block` take
 //!   plain arrays and win method resolution, so reach the trait methods of the
@@ -56,6 +62,7 @@
 
 mod gf;
 mod rounds;
+mod sbox;
 mod schedule;
 
 #[cfg(feature = "cipher")]
@@ -66,6 +73,16 @@ mod tests;
 
 /// Block length in bytes of every cipher in this crate.
 pub const BLOCK_SIZE: usize = 16;
+
+/// Working space for key expansion, erased on drop when `zeroize` is enabled.
+struct Scratch<const N: usize>([u128; N]);
+
+#[cfg(feature = "zeroize")]
+impl<const N: usize> Drop for Scratch<N> {
+    fn drop(&mut self) {
+        zeroize::Zeroize::zeroize(&mut self.0);
+    }
+}
 
 macro_rules! define_cipher {
     (
@@ -92,11 +109,24 @@ macro_rules! define_cipher {
             /// Expands `key` into the round keys.
             #[must_use]
             pub fn new(key: &[u8; $key_bytes]) -> Self {
-                let mut cipher = Self {
-                    round_keys: [0; $rounds + 1],
-                };
-                schedule::expand_key(key, &mut cipher.round_keys);
-                cipher
+                // The round keys are worked out in scratch space and copied
+                // into the result once. A cipher built in a local variable
+                // and then returned can leave a second, unerased copy of them
+                // on the stack; the scratch space is erased instead.
+                let mut scratch = Scratch([0; $rounds + 1]);
+                schedule::expand_key(key, &mut scratch.0);
+                Self {
+                    round_keys: scratch.0,
+                }
+            }
+
+            /// Replaces the key, expanding the new one in place.
+            ///
+            /// This overwrites the old round keys, needs less stack than
+            /// building another cipher with [`new`](Self::new), and puts no
+            /// copy of the round keys anywhere else.
+            pub fn rekey(&mut self, key: &[u8; $key_bytes]) {
+                schedule::expand_key(key, &mut self.round_keys);
             }
 
             /// Encrypts one block in place.
