@@ -1,0 +1,9 @@
+[package]
+name = "scaled-aes"
+version = "0.1.0"
+description = "AES-512 and AES-1024: AES extended to 512- and 1024-bit keys"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
