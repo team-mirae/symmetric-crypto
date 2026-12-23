@@ -2,11 +2,79 @@
 
 Scaled-up symmetric encryption: specifications, reference implementations and test vectors.
 
-The premise behind the project, and everything that has to hold for a system built on it to be post-quantum, is in [PREMISE.md](PREMISE.md).
+The first build is **AES-512** and **AES-1024**: AES with 512-bit and 1024-bit keys, extended from AES-256.
 
-## Builds
+> **Status: experimental.** These ciphers are not NIST standards and have had no public cryptanalysis. [PREMISE.md](PREMISE.md) lists everything that has to hold before a system built on them can be called post-quantum.
 
-- **AES-512 and AES-1024** (in progress): AES with 512- and 1024-bit keys, extended from AES-256. Specification, Rust implementation and test vectors.
+## Contents
+
+| Path | What it is |
+|---|---|
+| [PREMISE.md](PREMISE.md) | The premise of the project and its prerequisites |
+| [specs/aes-512-1024.md](specs/aes-512-1024.md) | The specification, written as changes to FIPS 197 |
+| [crates/scaled-aes](crates/scaled-aes) | Rust implementation: constant-time by construction, `no_std`, no `unsafe` |
+| [reference/](reference) | Independent Python reference implementation and the vector generator |
+| [vectors/](vectors) | Test vectors: known answers, Monte Carlo and fully worked examples |
+
+## The ciphers
+
+| | Key | Block | Rounds |
+|---|---|---|---|
+| AES-512 | 512 bits | 128 bits | 22 |
+| AES-1024 | 1024 bits | 128 bits | 38 |
+
+The round function is that of AES. The round count follows Rijndael's rule, Nr = Nk + 6. The key expansion is that of FIPS 197 with SubWord applied to every fourth word, which is what AES-256 already does, so that every round key gets one S-box step at any key length.
+
+```
+AES-512    key        = 00 01 02 ... 3f
+           plaintext  = 00112233445566778899aabbccddeeff
+           ciphertext = f704594fcba384dcf1cd98bcb74d0e1f
+
+AES-1024   key        = 00 01 02 ... 7f
+           plaintext  = 00112233445566778899aabbccddeeff
+           ciphertext = 5eb130e19747e9853294b91d104a36ae
+```
+
+## Using the Rust crate
+
+```toml
+[dependencies]
+scaled-aes = { git = "https://github.com/team-mirae/symmetric-crypto" }
+```
+
+```rust
+use scaled_aes::Aes512;
+
+// A real key is 64 bytes from a true random source, never a constant.
+let key = [0x42; 64];
+let cipher = Aes512::new(&key);
+
+let mut block = *b"sixteen byte msg";
+cipher.encrypt_block(&mut block);
+cipher.decrypt_block(&mut block);
+assert_eq!(&block, b"sixteen byte msg");
+```
+
+Features:
+
+- `zeroize` (on by default) erases round keys when a cipher is dropped.
+- `cipher` implements the RustCrypto `cipher` 0.5 traits, so mode crates built on them, such as `ctr`, accept `Aes512` and `Aes1024`.
+
+The portable core computes the S-box with field arithmetic instead of table lookups, so that nothing depends on secret data in a way that timing can reveal. That costs speed: roughly 8 MB/s for AES-512 and 5 MB/s for AES-1024 on one core of an Apple Silicon laptop (`cargo run --release --example throughput`). Hardware backends are left for a later build.
+
+## Checking it yourself
+
+```sh
+cargo test --all-features                   # Rust: FIPS 197 anchors, RustCrypto comparison, every vector
+python3 reference/test_reference.py         # Python reference: FIPS 197 anchors, key expansion
+python3 reference/gen_vectors.py --check    # vectors/ matches the generator
+```
+
+No official vectors exist for these key lengths, so the vectors are trusted on two grounds. Both implementations run AES-128, AES-192 and AES-256 through the same code as the new sizes, and that code reproduces the official FIPS 197 and AESAVS values. And the two implementations, written separately in different languages with different internal structure, agree on every vector.
+
+## Not in this build
+
+Hardware-accelerated backends, modes of operation and AEAD wrappers, key derivation and ratcheting, tools for generating and provisioning root keys, and other ciphers.
 
 ## License
 
