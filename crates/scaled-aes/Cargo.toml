@@ -2,8 +2,26 @@
 name = "scaled-aes"
 version = "0.1.0"
 description = "AES-512 and AES-1024: AES extended to 512- and 1024-bit keys"
+keywords = ["aes", "block-cipher", "crypto"]
+categories = ["cryptography", "no-std"]
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 publish = false
+
+[features]
+default = ["zeroize"]
+# Implement the RustCrypto `cipher` traits, so that block modes built on them
+# accept these ciphers.
+cipher = ["dep:cipher"]
+# Erase round keys when a cipher is dropped.
+zeroize = ["dep:zeroize", "cipher?/zeroize"]
+
+[dependencies]
+cipher = { version = "0.5", optional = true }
+zeroize = { version = "1.8", optional = true, default-features = false }
+
+[dev-dependencies]
+aes = "0.9"
+ctr = "0.10"

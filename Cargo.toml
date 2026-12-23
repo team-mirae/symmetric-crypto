@@ -7,3 +7,8 @@ edition = "2024"
 rust-version = "1.85"
 license = "CC0-1.0"
 repository = "https://github.com/team-mirae/symmetric-crypto"
+
+# The portable cipher core is written for constant-time behaviour, not speed.
+# Optimizing test builds keeps the Monte Carlo vectors quick to run.
+[profile.test]
+opt-level = 3
