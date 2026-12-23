@@ -361,6 +361,36 @@ fn check_example(text: &str) {
     emit(nr, "ioutput", s);
     assert_eq!(state_hex(s), fields["PLAINTEXT"]);
 
+    // The equivalent inverse cipher of FIPS 197, section 5.3.5: its round
+    // keys are the round keys in reverse order, with InvMixColumns applied to
+    // all but the first and the last.
+    let inverse_key = |i: usize| {
+        if i == 0 || i == nr {
+            round_keys[nr - i]
+        } else {
+            rounds::inv_mix_columns(round_keys[nr - i])
+        }
+    };
+    s = state(fields["CIPHERTEXT"]);
+    emit(0, "iinput", s);
+    emit(0, "ik_sch", inverse_key(0));
+    s ^= inverse_key(0);
+    for round in 1..=nr {
+        emit(round, "istart", s);
+        s = sbox::inv_sub_bytes(s);
+        emit(round, "is_box", s);
+        s = rounds::inv_shift_rows(s);
+        emit(round, "is_row", s);
+        if round != nr {
+            s = rounds::inv_mix_columns(s);
+            emit(round, "im_col", s);
+        }
+        emit(round, "ik_sch", inverse_key(round));
+        s ^= inverse_key(round);
+    }
+    emit(nr, "ioutput", s);
+    assert_eq!(state_hex(s), fields["PLAINTEXT"]);
+
     assert_eq!(steps.len(), expected.len());
     for (line, wanted) in steps.iter().zip(&expected) {
         assert_eq!(line, wanted);

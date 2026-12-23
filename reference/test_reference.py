@@ -103,6 +103,53 @@ class Fips197Test(unittest.TestCase):
             self.assertEqual(seen[step], h(value), step)
 
 
+class EquivalentInverseCipherTest(unittest.TestCase):
+    """The equivalent inverse cipher of FIPS 197, section 5.3.5."""
+
+    def test_appendix_c1_round_values(self):
+        cipher = AES(h("000102030405060708090a0b0c0d0e0f"))
+        seen = {}
+        plaintext = cipher.decrypt_block_equivalent(
+            h("69c4e0d86a7b0430d8cdb78070b4c55a"),
+            lambda rnd, label, value: seen.update({(rnd, label): value}),
+        )
+        self.assertEqual(plaintext, h("00112233445566778899aabbccddeeff"))
+        expected = {
+            (0, "ik_sch"): "13111d7fe3944a17f307a78b4d2b30c5",
+            (1, "istart"): "7ad5fda789ef4e272bca100b3d9ff59f",
+            (1, "is_box"): "bdb52189f261b63d0b107c9e8b6e776e",
+            (1, "is_row"): "bd6e7c3df2b5779e0b61216e8b10b689",
+            (1, "im_col"): "4773b91ff72f354361cb018ea1e6cf2c",
+            (1, "ik_sch"): "13aa29be9c8faff6f770f58000f7bf03",
+            (2, "istart"): "54d990a16ba09ab596bbf40ea111702f",
+            (10, "ik_sch"): "000102030405060708090a0b0c0d0e0f",
+        }
+        for step, value in expected.items():
+            self.assertEqual(seen[step], h(value), step)
+
+    def test_matches_the_inverse_cipher(self):
+        for bits in (128, 192, 256, 512, 1024):
+            for count in range(10):
+                key = gen_vectors.seeded("equivalent key %d/%d" % (bits, count), bits // 8)
+                block = gen_vectors.seeded("equivalent block %d/%d" % (bits, count), 16)
+                cipher = AES(key)
+                self.assertEqual(
+                    cipher.decrypt_block_equivalent(block), cipher.decrypt_block(block)
+                )
+
+    def test_round_keys(self):
+        for bits in (128, 192, 256, 512, 1024):
+            cipher = AES(gen_vectors.seeded("equivalent keys %d" % bits, bits // 8))
+            keys = cipher.equivalent_inverse_round_keys()
+            self.assertEqual(len(keys), cipher.nr + 1)
+            self.assertEqual(keys[0], cipher.round_keys[cipher.nr])
+            self.assertEqual(keys[cipher.nr], cipher.round_keys[0])
+            for i in range(1, cipher.nr):
+                self.assertEqual(
+                    aes_scaled.mix_columns(keys[i]), cipher.round_keys[cipher.nr - i]
+                )
+
+
 class AesavsTest(unittest.TestCase):
     """First entries of the NIST AESAVS known-answer and Monte Carlo files."""
 

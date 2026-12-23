@@ -142,7 +142,12 @@ def monte_carlo(bits):
 
 
 def example(bits):
-    """Worked example: key 00 01 02 ..., with every intermediate value."""
+    """Worked example: key 00 01 02 ..., with every intermediate value.
+
+    The inverse cipher is traced in both forms of FIPS 197: the inverse
+    cipher of section 5.3 and the equivalent inverse cipher of section 5.3.5,
+    whose round keys and round values are the ones hardware decryption uses.
+    """
     key = bytes(range(bits // 8))
     cipher = AES(key)
     ciphertext = cipher.encrypt_block(EXAMPLE_PLAINTEXT)
@@ -167,6 +172,8 @@ def example(bits):
     cipher.encrypt_block(EXAMPLE_PLAINTEXT, show)
     lines += ["", "[INVERSE CIPHER]", ""]
     cipher.decrypt_block(ciphertext, show)
+    lines += ["", "[EQUIVALENT INVERSE CIPHER]", ""]
+    cipher.decrypt_block_equivalent(ciphertext, show)
     lines.append("")
     return "\n".join(lines)
 

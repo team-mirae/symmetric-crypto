@@ -261,6 +261,43 @@ class AES:
         emit(nr, "ioutput", state)
         return state
 
+    def equivalent_inverse_round_keys(self):
+        """Round keys of the equivalent inverse cipher (FIPS 197, section 5.3.5).
+
+        They are the round keys in reverse order, with InvMixColumns applied
+        to all but the first and the last.
+        """
+        nr, round_keys = self.nr, self.round_keys
+        middle = [inv_mix_columns(round_keys[nr - i]) for i in range(1, nr)]
+        return [round_keys[nr]] + middle + [round_keys[0]]
+
+    def decrypt_block_equivalent(self, block, trace=None):
+        """The equivalent inverse cipher (FIPS 197, section 5.3.5).
+
+        It gives the same result as decrypt_block with the transformations in
+        the order of the cipher, which is the order that hardware AES
+        decryption rounds follow.
+        """
+        emit = trace or _no_trace
+        nr, keys = self.nr, self.equivalent_inverse_round_keys()
+        state = _block(block)
+        emit(0, "iinput", state)
+        emit(0, "ik_sch", keys[0])
+        state = xor(state, keys[0])
+        for rnd in range(1, nr + 1):
+            emit(rnd, "istart", state)
+            state = inv_sub_bytes(state)
+            emit(rnd, "is_box", state)
+            state = inv_shift_rows(state)
+            emit(rnd, "is_row", state)
+            if rnd != nr:
+                state = inv_mix_columns(state)
+                emit(rnd, "im_col", state)
+            emit(rnd, "ik_sch", keys[rnd])
+            state = xor(state, keys[rnd])
+        emit(nr, "ioutput", state)
+        return state
+
     def encrypt_ecb(self, data):
         """Encrypt a whole number of blocks, each on its own (ECB)."""
         return b"".join(self.encrypt_block(block) for block in _blocks(data))
